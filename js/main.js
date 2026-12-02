@@ -194,9 +194,21 @@ function renderProducts() {
 
     const filteredProducts = products.filter(product => {
 
-        const matchesCategory =
-            selectedCategory === "Todos" ||
-            product.category === selectedCategory;
+        
+const categoryMapping = {
+    "Mujer": ["Ropa deportiva", "Ropa interior"],
+    "Hombre": ["Indumentaria masculina"],
+    "Calzado": ["Calzado"],
+    "Nutrición": ["Nutrición"],
+    "Accesorios": ["Accesorios"],
+    "Perfumería textil": ["Perfumes"]
+};
+
+const matchesCategory =
+    selectedCategory === "Todos" ||
+    (categoryMapping[selectedCategory] || [selectedCategory])
+        .includes(product.category);
+
 
         const searchableText = normalizeText(
             `${product.name} ${product.category} ${product.description}`
@@ -595,24 +607,56 @@ productsContainer.addEventListener("click", event => {
     addToCart(button.dataset.id, size, color);
 });
 
-// =====================================
-// EVENTOS DE FILTROS
-// =====================================
 
+
+ // =====================================
+ // EVENTOS DE FILTROS Y TARJETAS
+ // =====================================
+
+const categoryCards = document.querySelectorAll(
+    ".category-card[data-category]"
+);
+
+function applyCategoryFilter(category) {
+
+    selectedCategory = category;
+
+    // Actualizar botón activo
+    filterButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.category === category
+        );
+    });
+
+    // Limpiar búsqueda
+    searchInput.value = "";
+
+    // Mostrar productos
+    renderProducts();
+
+    // Desplazarse al catálogo
+    document.getElementById("productos").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Eventos de los botones de filtros
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        selectedCategory = button.dataset.category;
-
-        renderProducts();
+        applyCategoryFilter(button.dataset.category);
     });
+
+});
+
+// Eventos de las tarjetas
+categoryCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+        applyCategoryFilter(card.dataset.category);
+    });
+
 });
 
 // =====================================
