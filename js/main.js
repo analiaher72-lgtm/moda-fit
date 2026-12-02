@@ -410,6 +410,7 @@ function addToCart(id, size = null, color = null) {
     }
 
     renderCart();
+    cartOverlay.classList.add("active");
 }
 
 // =====================================
