@@ -1361,3 +1361,114 @@ main {
     background: #d66f91;
     color: #ffffff;
 }
+
+/* =====================================
+   MODULO PRODUCTOS - MODA FIT
+===================================== */
+
+#productosPanel .formulario-producto {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+#productosPanel h3 {
+    margin-top: 25px;
+    margin-bottom: 16px;
+}
+
+#productosPanel .formulario-producto h3 {
+    margin-top: 0;
+}
+
+#productosPanel .fila-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+#productosPanel label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #333333;
+}
+
+#productosPanel input:not([type="hidden"]),
+#productosPanel select,
+#productosPanel textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+#productosPanel input:focus,
+#productosPanel select:focus,
+#productosPanel textarea:focus {
+    outline: none;
+    border-color: #e83e8c;
+    box-shadow: 0 0 0 2px rgba(232, 62, 140, 0.12);
+}
+
+#productosPanel textarea {
+    resize: vertical;
+    min-height: 90px;
+    margin-bottom: 16px;
+}
+
+#productosPanel .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#productosPanel .tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin: 15px 0 25px;
+}
+
+#productosPanel table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+#productosPanel th,
+#productosPanel td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+#productosPanel th {
+    background: #fce4ef;
+    color: #333333;
+}
+
+#productosPanel .volver-panel {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    #productosPanel .formulario-producto {
+        padding: 15px;
+    }
+
+    #productosPanel .fila-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    #productosPanel .acciones button {
+        width: 100%;
+    }
+}

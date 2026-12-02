@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | Moda Fit</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 { letter-spacing: 2px; }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .login-box, .dashboard {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .login-box {
+            max-width: 420px;
+            margin: 30px auto;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover { background: #444; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .login-box button {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .dashboard { display: none; }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .menu-item {
+            background: #f1f1f1;
+            padding: 25px 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .menu-item:hover { background: #e5e5e5; }
+        .menu-item h3 { margin-bottom: 8px; }
+
+        .panel {
+            display: none;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            padding-top: 25px;
+        }
+
+        .panel h2 { margin-bottom: 10px; }
+
+        .volver-panel {
+            margin: 20px 0;
+            background: #666;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th { background: #eee; }
+
+        .formulario-venta, .formulario-producto {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .fila-formulario {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .boton-verde { background: #287a4b; }
+        .boton-rojo { background: #a83232; }
+
+        .total {
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .mensaje {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        #mensaje {
+            margin-top: 15px;
+            text-align: center;
+            color: #b00020;
+        }
+
+        .resumen-reportes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .tarjeta-reporte {
+            background: #f1f1f1;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .tarjeta-reporte h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta-reporte p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            main { padding: 12px; }
+            .login-box, .dashboard { padding: 20px; }
+            .fila-formulario { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MODA FIT</h1>
+    <p>Panel de administración</p>
+</header>
+
+<main>
+
+    <!-- LOGIN -->
+    <section class="login-box" id="loginBox">
+        <h2>Ingreso administrador</h2>
+
+        <form id="loginForm">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" required placeholder="Ingresá tu correo">
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" required placeholder="Ingresá tu contraseña">
+
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <p id="mensaje"></p>
+
+        <a href="index.html" class="volver">Volver a la tienda</a>
+    </section>
+
+    <!-- PANEL PRINCIPAL -->
+    <section class="dashboard" id="dashboard">
+        <h2>Bienvenido al panel administrativo</h2>
+        <p>Desde aquí podrás gestionar tu tienda Moda Fit.</p>
+
+        <div class="menu">
+            <div class="menu-item" id="productosBtn">
+                <h3>Productos</h3>
+                <p>Administrar catálogo</p>
+            </div>
+
+            <div class="menu-item" id="stockBtn">
+                <h3>Stock</h3>
+                <p>Controlar existencias</p>
+            </div>
+
+            <div class="menu-item" id="ventasBtn">
+                <h3>Ventas</h3>
+                <p>Registrar y consultar operaciones</p>
+            </div>
+
+            <div class="menu-item" id="reportesBtn">
+                <h3>Reportes</h3>
+                <p>Consultar resultados</p>
+            </div>
+        </div>
+
+        <!-- STOCK -->
+        <section class="panel" id="stockPanel">
+            <h2>Control de stock</h2>
+            <p>Existencias disponibles por talle y color.</p>
+            <p id="stockMensaje" class="mensaje"></p>
+
+            <div class="formulario-producto">
+                <h3>Registrar movimiento de stock</h3>
+
+                <div class="fila-formulario">
+                    <div>
+                        <label for="stockVariante">Producto / Variante</label>
+                        <select id="stockVariante" required>
+                            <option value="">Seleccionar variante</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="stockTipoMovimiento">Tipo de movimiento</label>
+                        <select id="stockTipoMovimiento" required>
+                            <option value="entrada">Ingreso de mercadería</option>
+                            <option value="ajuste">Ajuste de stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fila-formulario">
+                    <div>
+                        <label for="stockCantidad">Cantidad</label>
+                        <input type="number" id="stockCantidad" required placeholder="Ej: 5 o -2">
+                    </div>
+
+                                     <div>
+                        <label for="stockMotivo">Motivo</label>
+                        <input type="text" id="stockMotivo" required placeholder="Ej: Reposición de mercadería">
+                    </div>
+                </div>
+
+                <p>En ajustes, utilizá un número positivo para sumar o negativo para descontar unidades.</p>
+
+                <button type="button" class="boton-verde" id="registrarMovimientoStock">
+                    Registrar movimiento
+                </button>
+            </div>
+
+            <hr>
+
+            <h3>Existencias disponibles</h3>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>SKU</th>
+                            <th>Talle</th>
+                            <th>Color</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTabla"></tbody>
+                </table>
+            </div>
+
+            <hr>
+
+            <h3>Historial de movimientos</h3>
+            <p>Registro de ingresos, ajustes y movimientos por ventas.</p>
+            <p id="movimientosMensaje" class="mensaje"></p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Producto</th>
+                            <th>SKU</th>
+                            <th>Movimiento</th>
+                            <th>Cantidad</th>
+                            <th>Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movimientosTabla"></tbody>
+                </table>
+            </div>
+
+            <button type="button" class="volver-panel" id="volverStock">Volver al menú</button>
+        </section>
+
+        <!-- VENTAS -->
+        <section class="panel" id="ventasPanel">
+            <h2>Gestión de ventas</h2>
+            <p>Registrar ventas y actualizar automáticamente el stock.</p>
+
+            <div class="formulario-venta">
+                <h3>Nueva venta</h3>
+
+                <label for="tipoVenta">Tipo de venta</label>
+                <select id="tipoVenta">
+                    <option value="presencial">Presencial</option>
+                    <option value="online">Online</option>
+                </select>
+
+                <label for="clienteVenta">Nombre del cliente</label>
+                <input type="text" id="clienteVenta" placeholder="Ingresá el nombre del cliente">
+
+                <div class="fila-formulario">
+                    <div>
+                        <label for="varianteVenta">Producto, talle y color</label>
+                        <select id="varianteVenta">
+                            <option value="">Cargando productos...</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cantidadVenta">Cantidad</label>
+                        <input type="number" id="cantidadVenta" min="1" value="1">
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button type="button" id="agregarProducto" class="boton-verde">Agregar producto</button>
+                </div>
+
+                <h3 style="margin-top:25px;">Productos de la venta</h3>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Talle</th>
+                                <th>Color</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ventaTabla"></tbody>
+                    </table>
+                </div>
+
+                <p class="total">Total: $<span id="totalVenta">0</span></p>
+
+                <div class="acciones">
+                    <button type="button" id="confirmarVenta" class="boton-verde">Confirmar venta</button>
+                    <button type="button" id="limpiarVenta" class="boton-rojo">Limpiar venta</button>
+                </div>
+
+                <p id="ventaMensaje" class="mensaje"></p>
+            </div>
+
+            <div style="margin-top:35px;">
+                <h3>Historial de ventas</h3>
+                <button type="button" id="actualizarVentas" style="margin-top:15px;">Actualizar historial</button>
+                <p id="historialMensaje" class="mensaje"></p>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialTabla"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button type="button" class="volver-panel" id="volverVentas">Volver al menú</button>
+        </section>
+
+               <!-- PRODUCTOS -->
+        <section class="panel" id="productosPanel">
+
+            <h2>Gestión de productos</h2>
+            <p>Administrá el catálogo de productos de Moda Fit.</p>
+
+            <p id="productosMensaje" class="mensaje"></p>
+
+            <!-- FORMULARIO DE PRODUCTOS -->
+            <div class="formulario-producto">
+
+                <h3>Agregar o modificar producto</h3>
+
+                <form id="formularioProducto">
+
+                    <input type="hidden" id="productoId">
+
+                    <div class="fila-formulario">
+                        <div>
+                            <label for="productoNombre">Nombre del producto</label>
+                            <input
+                                type="text"
+                                id="productoNombre"
+                                placeholder="Ej: Remera deportiva"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="productoCategoria">Categoría</label>
+                            <select id="productoCategoria" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Ropa deportiva">Ropa deportiva</option>
+                                <option value="Indumentaria masculina">Indumentaria masculina</option>
+                                <option value="Nutrición">Nutrición</option>
+                                <option value="Calzado">Calzado</option>
+                                <option value="Ropa interior">Ropa interior</option>
+                                <option value="Accesorios">Accesorios</option>
+                                <option value="Perfumes">Perfumes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div>
+                            <label for="productoPrecio">Precio ($)</label>
+                            <input
+                                type="number"
+                                id="productoPrecio"
+                                min="0"
+                                step="0.01"
+                                placeholder="Ej: 32000"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="productoImagen">Dirección de imagen</label>
+                            <input
+                                type="url"
+                                id="productoImagen"
+                                placeholder="https://..."
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="productoDescripcion">Descripción</label>
+                        <textarea
+                            id="productoDescripcion"
+                            rows="3"
+                            placeholder="Descripción del producto"
+                        ></textarea>
+                    </div>
+
+                    <div>
+                        <label for="productoActivo">Estado del producto</label>
+                        <select id="productoActivo">
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="submit" class="boton-verde" id="guardarProducto">
+                            Guardar producto
+                        </button>
+
+                        <button type="button" class="volver-panel" id="cancelarProducto">
+                            Limpiar formulario
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- CATÁLOGO -->
+            <h3>Catálogo de productos</h3>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productosTabla"></tbody>
+                </table>
+            </div>
+
+            <!-- VARIANTES -->
+            <div class="formulario-producto">
+
+                <h3>Variantes y existencias</h3>
+                <p>Desde aquí se podrán registrar talles, colores, códigos y stock de cada producto.</p>
+
+                <form id="formularioVariante">
+
+                    <div class="fila-formulario">
+                        <div>
+                            <label for="varianteProducto">Producto</label>
+                            <select id="varianteProducto" required>
+                                <option value="">Seleccionar producto</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="varianteSku">Código SKU</label>
+                            <input
+                                type="text"
+                                id="varianteSku"
+                                placeholder="Ej: REM-001-N-M"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div>
+                            <label for="varianteTalle">Talle</label>
+                            <input
+                                type="text"
+                                id="varianteTalle"
+                                placeholder="Ej: M, L, XL o Único"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="varianteColor">Color</label>
+                            <input
+                                type="text"
+                                id="varianteColor"
+                                placeholder="Ej: Negro"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="varianteStock">Stock inicial</label>
+                            <input
+                                type="number"
+                                id="varianteStock"
+                                min="0"
+                                step="1"
+                                value="0"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="submit" class="boton-verde" id="guardarVariante">
+                            Agregar variante
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <h3>Variantes registradas</h3>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>SKU</th>
+                            <th>Talle</th>
+                            <th>Color</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                            </tr>
+                            </thead>
+
+                <tbody id="variantesProductosTabla"></tbody>
+            </table>
+        </div>
+
+            <button type="button" class="volver-panel" id="volverProductos">
+                Volver al menú
+            </button>
+
+        </section>
+        <!-- REPORTES -->
+        <section class="panel" id="reportesPanel">
+            <h2>Reportes de ventas y stock</h2>
+            <p>Resumen de la actividad comercial de Moda Fit.</p>
+            <p id="reportesMensaje" class="mensaje"></p>
+
+            <div class="resumen-reportes">
+                <div class="tarjeta-reporte">
+                    <h3>Facturación total confirmada</h3>
+                    <p id="reporteFacturacion">$0</p>
+                </div>
+
+                <div class="tarjeta-reporte">
+                    <h3>Ventas confirmadas</h3>
+                    <p id="reporteCantidadVentas">0</p>
+                </div>
+
+                <div class="tarjeta-reporte">
+                    <h3>Unidades vendidas</h3>
+                    <p id="reporteUnidades">0</p>
+                </div>
+
+                <div class="tarjeta-reporte">
+                    <h3>Variantes con bajo stock</h3>
+                    <p id="reporteBajoStock">0</p>
+                </div>
+            </div>
+
+            <h3>Productos con bajo stock</h3>
+            <p>Se consideran con bajo stock las variantes que tienen 3 unidades o menos.</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>SKU</th>
+                            <th>Talle</th>
+                            <th>Color</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reporteStockTabla"></tbody>
+                </table>
+            </div>
+
+            <button type="button" id="actualizarReportes" class="boton-verde" style="margin-top:20px;">
+                Actualizar reportes
+            </button>
+
+            <button type="button" class="volver-panel" id="volverReportes">Volver al menú</button>
+        </section>
+    </section>
+</main>
+
+<script type="module">
+    import { supabase } from "./supabase.js";
+
+    // ELEMENTOS PRINCIPALES
+    const loginForm = document.getElementById("loginForm");
+    const loginBox = document.getElementById("loginBox");
+    const dashboard = document.getElementById("dashboard");
+    const mensaje = document.getElementById("mensaje");
+
+    const stockPanel = document.getElementById("stockPanel");
+    const ventasPanel = document.getElementById("ventasPanel");
+    const productosPanel = document.getElementById("productosPanel");
+    const reportesPanel = document.getElementById("reportesPanel");
+
+    // DATOS
+    let variantesDisponibles = [];
+    let productosVenta = [];
+
+    // FORMATO DE DINERO
+    function formatoDinero(valor) {
+        return Number(valor || 0).toLocaleString("es-AR");
+    }
+
+    // VERIFICAR ADMINISTRADOR
+    async function verificarAdministrador() {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (!session) {
+            loginBox.style.display = "block";
+            dashboard.style.display = "none";
+            return;
+        }
+
+        const { data, error } = await supabase.rpc("is_admin");
+
+        if (error || data !== true) {
+            await supabase.auth.signOut();
+            loginBox.style.display = "block";
+            dashboard.style.display = "none";
+            mensaje.textContent = "Tu cuenta no tiene permisos de administrador.";
+            return;
+        }
+
+        loginBox.style.display = "none";
+        dashboard.style.display = "block";
+
+        await cargarVariantes();
+        await cargarStock();
+        await cargarMovimientosStock();
+        await cargarHistorialVentas();
+    }
+
+   // INICIAR SESIÓN
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    mensaje.textContent = "Verificando acceso...";
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        mensaje.textContent = "Error de acceso: " + error.message;
+        return;
+    }
+
+    await verificarAdministrador();
+});
+
+    // MOSTRAR PANELES
+    function ocultarPaneles() {
+        stockPanel.style.display = "none";
+        ventasPanel.style.display = "none";
+        productosPanel.style.display = "none";
+        reportesPanel.style.display = "none";
+    }
+
+    document.getElementById("stockBtn").addEventListener("click", async () => {
+        ocultarPaneles();
+        stockPanel.style.display = "block";
+        await cargarStock();
+        await cargarMovimientosStock();
+    });
+
+    document.getElementById("ventasBtn").addEventListener("click", async () => {
+        ocultarPaneles();
+        ventasPanel.style.display = "block";
+        await cargarVariantes();
+        await cargarHistorialVentas();
+    });
+
+   document.getElementById("productosBtn").addEventListener("click", async () => {
+    ocultarPaneles();
+    productosPanel.style.display = "block";
+    await cargarProductos();
+    await cargarVariantesProductos();
+});
+    
+    document.getElementById("reportesBtn").addEventListener("click", async () => {
+        ocultarPaneles();
+        reportesPanel.style.display = "block";
+        await cargarReportes();
+    });
+
+    // VOLVER AL MENÚ
+    document.getElementById("volverStock").addEventListener("click", ocultarPaneles);
+    document.getElementById("volverVentas").addEventListener("click", ocultarPaneles);
+    document.getElementById("volverProductos").addEventListener("click", ocultarPaneles);
+    document.getElementById("volverReportes").addEventListener("click", ocultarPaneles);
+
+// =====================================
+// GESTIÓN DE PRODUCTOS
+// =====================================
+
+const formularioProducto = document.getElementById("formularioProducto");
+const productosMensaje = document.getElementById("productosMensaje");
+const productosTabla = document.getElementById("productosTabla");
+const guardarProducto = document.getElementById("guardarProducto");
+
+let productosCatalogo = [];
+
+
+// CARGAR CATÁLOGO
+async function cargarProductos() {
+
+    productosTabla.innerHTML = "";
+    productosMensaje.textContent = "Cargando productos...";
+
+    const { data: productos, error } = await supabase
+        .from("products")
+        .select("id, name, description, price, image_url, active, category")
+        .order("name");
+
+    if (error) {
+        productosMensaje.textContent =
+            "Error al cargar productos: " + error.message;
+        return;
+    }
+
+    productosCatalogo = productos || [];
+
+    // CARGAR PRODUCTOS EN EL SELECTOR DE VARIANTES
+    const varianteProducto = document.getElementById("varianteProducto");
+
+    varianteProducto.innerHTML = `
+        <option value="">Seleccionar producto</option>
+    `;
+
+    productosCatalogo.forEach(producto => {
+
+        const opcion = document.createElement("option");
+        opcion.value = producto.id;
+        opcion.textContent = producto.name;
+
+        varianteProducto.appendChild(opcion);
+    });
+
+    // MOSTRAR MENSAJE SI NO HAY PRODUCTOS
+    if (productosCatalogo.length === 0) {
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+
+        celda.colSpan = 5;
+        celda.textContent = "Todavía no hay productos registrados.";
+
+        fila.appendChild(celda);
+        productosTabla.appendChild(fila);
+    }
+
+    // MOSTRAR CATÁLOGO
+    productosCatalogo.forEach(producto => {
+
+        const fila = document.createElement("tr");
+
+        const valores = [
+            producto.name,
+            producto.category || "-",
+            "$" + formatoDinero(producto.price),
+            producto.active ? "Activo" : "Inactivo"
+        ];
+
+        valores.forEach(valor => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+        });
+
+        const acciones = document.createElement("td");
+
+        // EDITAR
+        const botonEditar = document.createElement("button");
+        botonEditar.type = "button";
+        botonEditar.textContent = "Editar";
+        botonEditar.className = "boton-verde";
+
+        botonEditar.addEventListener("click", () => {
+
+            document.getElementById("productoId").value = producto.id;
+            document.getElementById("productoNombre").value = producto.name;
+            document.getElementById("productoCategoria").value = producto.category || "";
+            document.getElementById("productoPrecio").value = producto.price;
+            document.getElementById("productoImagen").value = producto.image_url || "";
+            document.getElementById("productoDescripcion").value = producto.description || "";
+            document.getElementById("productoActivo").value = String(producto.active);
+
+            guardarProducto.textContent = "Actualizar producto";
+
+            formularioProducto.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+
+        // ACTIVAR O DESACTIVAR
+        const botonEstado = document.createElement("button");
+        botonEstado.type = "button";
+        botonEstado.textContent = producto.active ? "Desactivar" : "Activar";
+        botonEstado.style.marginLeft = "5px";
+
+        botonEstado.addEventListener("click", async () => {
+
+            botonEstado.disabled = true;
+
+            const { error } = await supabase
+                .from("products")
+                .update({ active: !producto.active })
+                .eq("id", producto.id);
+
+            if (error) {
+                productosMensaje.textContent =
+                    "No se pudo cambiar el estado: " + error.message;
+            } else {
+                productosMensaje.textContent =
+                    "Estado del producto actualizado.";
+                await cargarProductos();
+            }
+
+            botonEstado.disabled = false;
+        });
+
+        acciones.appendChild(botonEditar);
+        acciones.appendChild(botonEstado);
+        fila.appendChild(acciones);
+
+        productosTabla.appendChild(fila);
+    });
+
+    productosMensaje.textContent =
+        "Catálogo actualizado. Productos registrados: " + productosCatalogo.length;
+}
+
+
+
+// CARGAR VARIANTES EN EL PANEL DE PRODUCTOS
+async function cargarVariantesProductos() {
+
+    const tabla = document.getElementById("variantesProductosTabla");
+
+    tabla.innerHTML = `
+        <tr>
+            <td colspan="6">Cargando variantes...</td>
+        </tr>
+    `;
+
+    try {
+
+        const { data: variantes, error } = await supabase
+            .from("product_variants")
+            .select("id, product_id, sku, size, color, stock")
+            .order("sku");
+
+        if (error) throw error;
+
+        const { data: productos, error: errorProductos } = await supabase
+            .from("products")
+            .select("id, name");
+
+        if (errorProductos) throw errorProductos;
+
+        tabla.innerHTML = "";
+
+        if (!variantes || variantes.length === 0) {
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="6">Todavía no hay variantes registradas.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        variantes.forEach(variacion => {
+
+            const producto = productos.find(
+                p => p.id === variacion.product_id
+            );
+
+            const fila = document.createElement("tr");
+
+            fila.innerHTML = `
+                <td>${producto ? producto.name : "Producto"}</td>
+                <td>${variacion.sku}</td>
+                <td>${variacion.size || "Único"}</td>
+                <td>${variacion.color || "No especificado"}</td>
+                <td>${variacion.stock}</td>
+                <td>
+                    <button
+                        type="button"
+                        class="editar-variante"
+                        data-id="${variacion.id}">
+                        Editar
+                    </button>
+                </td>
+            `;
+
+            tabla.appendChild(fila);
+        });
+
+        tabla.querySelectorAll(".editar-variante").forEach(boton => {
+
+            boton.addEventListener("click", async () => {
+
+                const id = boton.dataset.id;
+
+                const variante = variantes.find(v => v.id === id);
+
+                if (!variante) return;
+
+                const nuevoSku = prompt("Código SKU:", variante.sku);
+                if (nuevoSku === null) return;
+
+                const nuevoTalle = prompt(
+                    "Talle:",
+                    variante.size || ""
+                );
+                if (nuevoTalle === null) return;
+
+                const nuevoColor = prompt(
+                    "Color:",
+                    variante.color || ""
+                );
+                if (nuevoColor === null) return;
+
+                if (!nuevoSku.trim()) {
+                    alert("El SKU no puede quedar vacío.");
+                    return;
+                }
+
+                try {
+
+                    const { error: errorActualizar } = await supabase
+                        .from("product_variants")
+                        .update({
+                            sku: nuevoSku.trim(),
+                            size: nuevoTalle.trim() || null,
+                            color: nuevoColor.trim() || null
+                        })
+                        .eq("id", id);
+
+                    if (errorActualizar) throw errorActualizar;
+
+                    document.getElementById("productosMensaje").textContent =
+                        "Variante actualizada correctamente.";
+
+                    await cargarVariantesProductos();
+
+                    await cargarVariantes();
+
+                } catch (error) {
+
+                    document.getElementById("productosMensaje").textContent =
+                        "Error al actualizar la variante: " + error.message;
+
+                }
+
+            });
+
+        });
+
+    } catch (error) {
+
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="6">Error al cargar variantes: ${error.message}</td>
+            </tr>
+        `;
+    }
+}
+
+// AGREGAR NUEVA VARIANTE
+const formularioVariante = document.getElementById("formularioVariante");
+
+formularioVariante.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const boton = document.getElementById("guardarVariante");
+    const mensaje = document.getElementById("productosMensaje");
+
+    const productoId = document.getElementById("varianteProducto").value;
+    const sku = document.getElementById("varianteSku").value.trim();
+    const talle = document.getElementById("varianteTalle").value.trim();
+    const color = document.getElementById("varianteColor").value.trim();
+    const stockTexto = document.getElementById("varianteStock").value;
+    const stockInicial = Number(stockTexto);
+
+    if (
+        !productoId ||
+        !sku ||
+        stockTexto.trim() === "" ||
+        !Number.isInteger(stockInicial) ||
+        stockInicial < 0
+    ) {
+        mensaje.textContent = "Completá correctamente los datos de la variante.";
+        return;
+    }
+
+    boton.disabled = true;
+    boton.textContent = "Registrando...";
+
+    try {
+
+        // CREAR VARIANTE CON STOCK INICIAL EN CERO
+        const { data: nuevaVariante, error } = await supabase
+            .from("product_variants")
+            .insert({
+                product_id: productoId,
+                sku: sku,
+                size: talle || null,
+                color: color || null,
+                stock: 0
+            })
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        // REGISTRAR STOCK INICIAL COMO MOVIMIENTO
+        if (stockInicial > 0) {
+
+            const { error: errorStock } = await supabase.rpc(
+                "register_stock_movement",
+                {
+                    p_variant_id: nuevaVariante.id,
+                    p_quantity_delta: stockInicial,
+                    p_movement_type: "entrada",
+                    p_reason: "Stock inicial de nueva variante"
+                }
+            );
+
+            if (errorStock) {
+
+                await cargarVariantesProductos();
+                await cargarVariantes();
+
+                mensaje.textContent =
+                    "La variante se creó, pero no se pudo registrar el stock inicial: " +
+                    errorStock.message;
+
+                return;
+            }
+        }
+
+        mensaje.textContent = "Variante registrada correctamente.";
+
+        formularioVariante.reset();
+
+        await cargarVariantesProductos();
+        await cargarVariantes();
+
+    } catch (error) {
+
+        mensaje.textContent =
+            "Error al registrar la variante: " + error.message;
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "Agregar variante";
+    }
+});
+
+
+// GUARDAR O ACTUALIZAR PRODUCTO
+formularioProducto.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const id = document.getElementById("productoId").value;
+
+    const datosProducto = {
+        name: document.getElementById("productoNombre").value.trim(),
+        category: document.getElementById("productoCategoria").value,
+        price: Number(document.getElementById("productoPrecio").value),
+        image_url: document.getElementById("productoImagen").value.trim() || null,
+        description: document.getElementById("productoDescripcion").value.trim(),
+        active: document.getElementById("productoActivo").value === "true"
+    };
+
+    if (
+        !datosProducto.name ||
+        !datosProducto.category ||
+        !Number.isFinite(datosProducto.price) ||
+        datosProducto.price < 0
+    ) {
+        productosMensaje.textContent = "Completá correctamente los datos del producto.";
+        return;
+    }
+
+    guardarProducto.disabled = true;
+    guardarProducto.textContent = "Guardando...";
+
+    try {
+
+        let resultado;
+
+        if (id) {
+            resultado = await supabase
+                .from("products")
+                .update(datosProducto)
+                .eq("id", id);
+        } else {
+            resultado = await supabase
+                .from("products")
+                .insert(datosProducto);
+        }
+
+        if (resultado.error) {
+            productosMensaje.textContent =
+                "No se pudo guardar el producto: " + resultado.error.message;
+            return;
+        }
+
+        productosMensaje.textContent = id
+            ? "Producto actualizado correctamente."
+            : "Producto registrado correctamente.";
+
+        formularioProducto.reset();
+        document.getElementById("productoId").value = "";
+        guardarProducto.textContent = "Guardar producto";
+
+        await cargarProductos();
+
+    } catch (error) {
+
+        productosMensaje.textContent =
+            "Error inesperado: " + error.message;
+
+    } finally {
+
+        guardarProducto.disabled = false;
+        guardarProducto.textContent =
+            document.getElementById("productoId").value
+                ? "Actualizar producto"
+                : "Guardar producto";
+    }
+});
+// LIMPIAR FORMULARIO
+document.getElementById("cancelarProducto")
+    .addEventListener("click", () => {
+
+        formularioProducto.reset();
+        document.getElementById("productoId").value = "";
+
+        guardarProducto.textContent = "Guardar producto";
+        productosMensaje.textContent = "";
+    });
+
+    // CARGAR VARIANTES DESDE SUPABASE
+    async function cargarVariantes() {
+        const selector = document.getElementById("varianteVenta");
+        selector.innerHTML = "<option value=''>Cargando productos...</option>";
+
+        const { data: variantes, error } = await supabase
+            .from("product_variants")
+            .select("id, product_id, sku, size, color, stock")
+            .order("sku");
+
+        if (error) {
+            selector.innerHTML = "<option value=''>Error al cargar</option>";
+            document.getElementById("ventaMensaje").textContent =
+                "No se pudieron cargar las variantes: " + error.message;
+            return;
+        }
+
+        if (!variantes || variantes.length === 0) {
+            selector.innerHTML = "<option value=''>No hay variantes</option>";
+            variantesDisponibles = [];
+            return;
+        }
+
+        const idsProductos = [...new Set(variantes.map(v => v.product_id))];
+
+        const { data: productos, error: errorProductos } = await supabase
+            .from("products")
+            .select("id, name, price, active")
+            .in("id", idsProductos);
+
+        if (errorProductos) {
+            document.getElementById("ventaMensaje").textContent =
+                "Error al cargar los productos: " + errorProductos.message;
+            return;
+        }
+
+        variantesDisponibles = variantes
+            .map(variacion => {
+                const producto = productos.find(p => p.id === variacion.product_id);
+
+                if (!producto || !producto.active) return null;
+
+                return {
+                    ...variacion,
+                    name: producto.name,
+                    price: Number(producto.price)
+                };
+            })
+            .filter(Boolean);
+
+        selector.innerHTML = "<option value=''>Seleccionar variante</option>";
+
+        variantesDisponibles.forEach(variacion => {
+            const option = document.createElement("option");
+            option.value = variacion.id;
+            option.textContent =
+                `${variacion.name} - ${variacion.size} - ${variacion.color} - Stock: ${variacion.stock} - $${formatoDinero(variacion.price)}`;
+            option.disabled = Number(variacion.stock) <= 0;
+            selector.appendChild(option);
+        });
+    }
+
+    // CARGAR STOCK
+    async function cargarStock() {
+        const tabla = document.getElementById("stockTabla");
+        const aviso = document.getElementById("stockMensaje");
+        const selector = document.getElementById("stockVariante");
+
+        tabla.innerHTML = "";
+        aviso.textContent = "Cargando existencias...";
+
+        const { data: variantes, error } = await supabase
+            .from("product_variants")
+            .select("id, product_id, sku, size, color, stock")
+            .order("sku");
+
+        if (error) {
+            aviso.textContent = "Error al consultar el stock: " + error.message;
+            return;
+        }
+
+        if (!variantes || variantes.length === 0) {
+            aviso.textContent = "No hay variantes registradas.";
+            selector.innerHTML = '<option value="">Sin variantes</option>';
+            return;
+        }
+
+        const ids = [...new Set(variantes.map(v => v.product_id))];
+
+        const { data: productos, error: errorProductos } = await supabase
+            .from("products")
+            .select("id, name")
+            .in("id", ids);
+
+        if (errorProductos) {
+            aviso.textContent = "Error al consultar productos: " + errorProductos.message;
+            return;
+        }
+
+        selector.innerHTML = '<option value="">Seleccionar variante</option>';
+
+        variantes.forEach(variacion => {
+            const producto = productos.find(p => p.id === variacion.product_id);
+            const opcion = document.createElement("option");
+
+            opcion.value = variacion.id;
+            opcion.textContent =
+                (producto ? producto.name : "Producto") +
+                " | " + variacion.sku +
+                " | Talle: " + variacion.size +
+                " | " + variacion.color +
+                " | Stock: " + variacion.stock;
+
+            selector.appendChild(opcion);
+        });
+
+        variantes.forEach(variacion => {
+            const producto = productos.find(p => p.id === variacion.product_id);
+            const fila = document.createElement("tr");
+
+            const valores = [
+                producto ? producto.name : "Producto",
+                variacion.sku,
+                variacion.size,
+                variacion.color,
+                variacion.stock
+            ];
+
+            valores.forEach(valor => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.appendChild(celda);
+            });
+
+            tabla.appendChild(fila);
+        });
+
+        aviso.textContent = "Stock actualizado correctamente.";
+    }
+
+    // CARGAR HISTORIAL DE MOVIMIENTOS DE STOCK
+    async function cargarMovimientosStock() {
+        const tabla = document.getElementById("movimientosTabla");
+        const aviso = document.getElementById("movimientosMensaje");
+
+        tabla.innerHTML = "";
+        aviso.textContent = "Cargando historial...";
+
+        const { data: movimientos, error } = await supabase
+            .from("stock_movements")
+            .select("id, variant_id, movement_type, quantity_delta, reason, created_at")
+            .order("created_at", { ascending: false })
+            .limit(50);
+
+        if (error) {
+            aviso.textContent = "Error al consultar movimientos: " + error.message;
+            return;
+        }
+
+        if (!movimientos || movimientos.length === 0) {
+            aviso.textContent = "Todavía no hay movimientos registrados.";
+            return;
+        }
+
+        const idsVariantes = [...new Set(movimientos.map(m => m.variant_id))];
+
+        const { data: variantes, error: errorVariantes } = await supabase
+            .from("product_variants")
+            .select("id, product_id, sku")
+            .in("id", idsVariantes);
+
+        if (errorVariantes) {
+            aviso.textContent = "Error al consultar variantes: " + errorVariantes.message;
+            return;
+        }
+
+        const idsProductos = [...new Set(variantes.map(v => v.product_id))];
+
+        const { data: productos, error: errorProductos } = await supabase
+            .from("products")
+            .select("id, name")
+            .in("id", idsProductos);
+
+        if (errorProductos) {
+            aviso.textContent = "Error al consultar productos: " + errorProductos.message;
+            return;
+        }
+
+        movimientos.forEach(movimiento => {
+            const variante = variantes.find(v => v.id === movimiento.variant_id);
+            const producto = variante
+                ? productos.find(p => p.id === variante.product_id)
+                : null;
+
+            const fila = document.createElement("tr");
+            const valores = [
+                new Date(movimiento.created_at).toLocaleString("es-AR"),
+                producto ? producto.name : "Producto",
+                variante ? variante.sku : "-",
+                movimiento.movement_type,
+                movimiento.quantity_delta > 0
+                    ? "+" + movimiento.quantity_delta
+                    : movimiento.quantity_delta,
+                movimiento.reason || "-"
+            ];
+
+            valores.forEach(valor => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.appendChild(celda);
+            });
+
+            tabla.appendChild(fila);
+        });
+
+        aviso.textContent = "Se muestran los últimos " + movimientos.length + " movimientos.";
+    }
+
+
+    // REGISTRAR MOVIMIENTO DE STOCK
+    document.getElementById("registrarMovimientoStock")
+        .addEventListener("click", async () => {
+            const boton = document.getElementById("registrarMovimientoStock");
+            const varianteId = document.getElementById("stockVariante").value;
+            const tipo = document.getElementById("stockTipoMovimiento").value;
+            const cantidadTexto = document.getElementById("stockCantidad").value;
+            const cantidad = Number(cantidadTexto);
+            const motivo = document.getElementById("stockMotivo").value.trim();
+            const aviso = document.getElementById("stockMensaje");
+
+            if (!varianteId || cantidadTexto.trim() === "" ||
+                !Number.isInteger(cantidad) || !motivo) {
+                aviso.textContent = "Completá todos los campos correctamente.";
+                return;
+            }
+
+            if (cantidad === 0) {
+                aviso.textContent = "La cantidad no puede ser cero.";
+                return;
+            }
+
+            if (tipo === "entrada" && cantidad < 0) {
+                aviso.textContent = "Un ingreso debe ser positivo.";
+                return;
+            }
+
+            boton.disabled = true;
+            aviso.textContent = "Registrando movimiento...";
+
+            try {
+                const { data, error } = await supabase.rpc("register_stock_movement", {
+                    p_variant_id: varianteId,
+                    p_quantity_delta: cantidad,
+                    p_movement_type: tipo,
+                    p_reason: motivo
+                });
+
+                if (error) {
+                    aviso.textContent = "Error de Supabase: " + error.message;
+                    return;
+                }
+
+                aviso.textContent =
+                    "Movimiento registrado correctamente. Nuevo stock: " + data;
+
+                document.getElementById("stockCantidad").value = "";
+                document.getElementById("stockMotivo").value = "";
+
+                await cargarStock();
+                await cargarMovimientosStock();
+            } catch (error) {
+                aviso.textContent = "Error inesperado: " + error.message;
+            } finally {
+                boton.disabled = false;
+            }
+        });
+
+    // AGREGAR PRODUCTOS A LA VENTA
+    document.getElementById("agregarProducto").addEventListener("click", () => {
+        const varianteId = document.getElementById("varianteVenta").value;
+        const cantidad = Number(document.getElementById("cantidadVenta").value);
+        const mensajeVenta = document.getElementById("ventaMensaje");
+
+        mensajeVenta.textContent = "";
+
+        if (!varianteId) {
+            mensajeVenta.textContent = "Seleccioná un producto, talle y color.";
+            return;
+        }
+
+        if (!Number.isInteger(cantidad) || cantidad <= 0) {
+            mensajeVenta.textContent = "Ingresá una cantidad válida.";
+            return;
+        }
+
+        const variante = variantesDisponibles.find(v => v.id === varianteId);
+
+        if (!variante) {
+            mensajeVenta.textContent = "No se encontró la variante.";
+            return;
+        }
+
+        const existente = productosVenta.find(p => p.variant_id === varianteId);
+        const cantidadActual = existente ? existente.quantity : 0;
+
+        if (cantidadActual + cantidad > variante.stock) {
+            mensajeVenta.textContent = `Stock insuficiente. Disponible: ${variante.stock}.`;
+            return;
+        }
+
+        if (existente) {
+            existente.quantity += cantidad;
+        } else {
+            productosVenta.push({
+                variant_id: variante.id,
+                name: variante.name,
+                size: variante.size,
+                color: variante.color,
+                price: variante.price,
+                quantity: cantidad
+            });
+        }
+
+        document.getElementById("cantidadVenta").value = 1;
+        renderizarVenta();
+    });
+
+    // MOSTRAR DETALLE DE LA VENTA
+    function renderizarVenta() {
+        const tabla = document.getElementById("ventaTabla");
+        tabla.innerHTML = "";
+
+        let total = 0;
+
+        productosVenta.forEach((producto, index) => {
+            const subtotal = producto.price * producto.quantity;
+            total += subtotal;
+
+            const fila = document.createElement("tr");
+            const valores = [
+                producto.name,
+                producto.size,
+                producto.color,
+                producto.quantity,
+                "$" + formatoDinero(producto.price),
+                "$" + formatoDinero(subtotal)
+            ];
+
+            valores.forEach(valor => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.appendChild(celda);
+            });
+
+            const accion = document.createElement("td");
+            const boton = document.createElement("button");
+
+            boton.textContent = "Quitar";
+            boton.className = "boton-rojo";
+            boton.type = "button";
+
+            boton.addEventListener("click", () => {
+                productosVenta.splice(index, 1);
+                renderizarVenta();
+            });
+
+            accion.appendChild(boton);
+            fila.appendChild(accion);
+            tabla.appendChild(fila);
+        });
+
+        document.getElementById("totalVenta").textContent = formatoDinero(total);
+    }
+
+    // LIMPIAR VENTA
+    document.getElementById("limpiarVenta").addEventListener("click", () => {
+        productosVenta = [];
+        document.getElementById("clienteVenta").value = "";
+        document.getElementById("tipoVenta").value = "presencial";
+        document.getElementById("cantidadVenta").value = 1;
+        document.getElementById("ventaMensaje").textContent = "";
+        renderizarVenta();
+    });
+
+    // CONFIRMAR Y REGISTRAR VENTA EN SUPABASE
+    document.getElementById("confirmarVenta").addEventListener("click", async () => {
+        const boton = document.getElementById("confirmarVenta");
+        const mensajeVenta = document.getElementById("ventaMensaje");
+        const cliente = document.getElementById("clienteVenta").value.trim();
+        const tipo = document.getElementById("tipoVenta").value;
+
+        if (!cliente) {
+            mensajeVenta.textContent = "Ingresá el nombre del cliente.";
+            return;
+        }
+
+        if (productosVenta.length === 0) {
+            mensajeVenta.textContent = "Agregá al menos un producto a la venta.";
+            return;
+        }
+
+        boton.disabled = true;
+        boton.textContent = "Registrando venta...";
+
+        try {
+            const items = productosVenta.map(producto => ({
+                variant_id: producto.variant_id,
+                quantity: producto.quantity
+            }));
+
+            const { data, error } = await supabase.rpc("register_sale", {
+                p_sale_type: tipo,
+                p_customer_name: cliente,
+                p_items: items
+            });
+
+            if (error) {
+                mensajeVenta.textContent = "No se pudo registrar la venta: " + error.message;
+                return;
+            }
+
+            mensajeVenta.textContent =
+                "¡Venta registrada correctamente! Número: " + data;
+
+            productosVenta = [];
+            document.getElementById("clienteVenta").value = "";
+            document.getElementById("tipoVenta").value = "presencial";
+            document.getElementById("cantidadVenta").value = 1;
+            renderizarVenta();
+
+            await cargarVariantes();
+            await cargarStock();
+            await cargarMovimientosStock();
+            await cargarHistorialVentas();
+        } catch (error) {
+            mensajeVenta.textContent = "Error inesperado: " + error.message;
+        } finally {
+            boton.disabled = false;
+            boton.textContent = "Confirmar venta";
+        }
+    });
+
+
+    // HISTORIAL DE VENTAS
+    async function cargarHistorialVentas() {
+        const tabla = document.getElementById("historialTabla");
+        const aviso = document.getElementById("historialMensaje");
+
+        tabla.innerHTML = "";
+        aviso.textContent = "Consultando ventas...";
+
+        const { data: ventas, error } = await supabase
+            .from("sales")
+            .select("id, sale_type, status, customer_name, total, created_at")
+            .order("created_at", { ascending: false })
+            .limit(30);
+
+        if (error) {
+            aviso.textContent = "No se pudo consultar el historial: " + error.message;
+            return;
+        }
+
+        if (!ventas || ventas.length === 0) {
+            aviso.textContent = "Todavía no hay ventas registradas.";
+            return;
+        }
+
+        ventas.forEach(venta => {
+            const fila = document.createElement("tr");
+            const fecha = new Date(venta.created_at).toLocaleString("es-AR");
+
+            const valores = [
+                fecha,
+                venta.customer_name || "Sin nombre",
+                venta.sale_type === "online" ? "Online" : "Presencial",
+                venta.status,
+                "$" + formatoDinero(venta.total)
+            ];
+
+            valores.forEach(valor => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.appendChild(celda);
+            });
+
+            tabla.appendChild(fila);
+        });
+
+        aviso.textContent = `Se muestran las últimas ${ventas.length} ventas.`;
+    }
+
+    // CARGAR REPORTES
+    async function cargarReportes() {
+        const aviso = document.getElementById("reportesMensaje");
+        const tabla = document.getElementById("reporteStockTabla");
+
+        aviso.textContent = "Calculando reportes...";
+        tabla.innerHTML = "";
+
+        try {
+            // Ventas confirmadas
+            const { data: ventas, error: errorVentas } = await supabase
+                .from("sales")
+                .select("id, total")
+                .eq("status", "confirmada");
+
+            if (errorVentas) throw errorVentas;
+
+            const ventasConfirmadas = ventas || [];
+
+            const facturacion = ventasConfirmadas.reduce(
+                (acumulado, venta) => acumulado + Number(venta.total || 0), 0
+            );
+
+            let unidadesVendidas = 0;
+
+            if (ventasConfirmadas.length > 0) {
+                const idsVentas = ventasConfirmadas.map(venta => venta.id);
+
+                const { data: items, error: errorItems } = await supabase
+                    .from("sale_items")
+                    .select("quantity")
+                    .in("sale_id", idsVentas);
+
+                if (errorItems) throw errorItems;
+
+                unidadesVendidas = (items || []).reduce(
+                    (acumulado, item) => acumulado + Number(item.quantity || 0), 0
+                );
+            }
+
+            // Variantes con 3 unidades o menos
+            const { data: variantesBajoStock, error: errorVariantes } = await supabase
+                .from("product_variants")
+                .select("id, product_id, sku, size, color, stock")
+                .lte("stock", 3)
+                .order("stock", { ascending: true });
+
+            if (errorVariantes) throw errorVariantes;
+
+            const variantes = variantesBajoStock || [];
+
+            document.getElementById("reporteFacturacion").textContent =
+                "$" + formatoDinero(facturacion);
+
+            document.getElementById("reporteCantidadVentas").textContent =
+                ventasConfirmadas.length;
+
+            document.getElementById("reporteUnidades").textContent =
+                unidadesVendidas;
+
+            document.getElementById("reporteBajoStock").textContent =
+                variantes.length;
+
+            if (variantes.length === 0) {
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+
+                celda.colSpan = 5;
+                celda.textContent = "No hay variantes con bajo stock.";
+
+                fila.appendChild(celda);
+                tabla.appendChild(fila);
+            } else {
+                const idsProductos = [...new Set(variantes.map(v => v.product_id))];
+
+                const { data: productos, error: errorProductos } = await supabase
+                    .from("products")
+                    .select("id, name")
+                    .in("id", idsProductos);
+
+                if (errorProductos) throw errorProductos;
+
+                variantes.forEach(variacion => {
+                    const producto = productos.find(p => p.id === variacion.product_id);
+                    const fila = document.createElement("tr");
+
+                    const valores = [
+                        producto ? producto.name : "Producto",
+                        variacion.sku,
+                        variacion.size,
+                        variacion.color,
+                        variacion.stock
+                    ];
+
+                    valores.forEach(valor => {
+                        const celda = document.createElement("td");
+                        celda.textContent = valor;
+                        fila.appendChild(celda);
+                    });
+
+                    tabla.appendChild(fila);
+                });
+            }
+
+            aviso.textContent = "Reportes actualizados correctamente.";
+
+        } catch (error) {
+            aviso.textContent = "No se pudieron cargar los reportes: " + error.message;
+        }
+    }
+
+    // BOTONES DE ACTUALIZACIÓN
+    document.getElementById("actualizarVentas")
+        .addEventListener("click", cargarHistorialVentas);
+
+    document.getElementById("actualizarReportes")
+        .addEventListener("click", cargarReportes);
+
+    // INICIAR: SOLICITAR INGRESO NUEVO
+    await supabase.auth.signOut();
+
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
+
+</script>
+
+</body>
+</html>
+
