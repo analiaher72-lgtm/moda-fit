@@ -8,9 +8,9 @@ El proyecto fue desarrollado como práctica profesional y portfolio de desarroll
 
 ## 🌐 Demo online
 
-- **Tienda:** https://escuelasecundarialosaguirre-afk.github.io/moda-fit/
-- **Repositorio:** https://github.com/escuelasecundarialosaguirre-afk/moda-fit
-
+- **Tienda:** [Moda Fit](https://analiaher72-lgtm.github.io/moda-fit/)
+- **Repositorio:** [GitHub](https://github.com/analiaher72-lgtm/moda-fit)
+  
 ## 🛍️ Funcionalidades de la tienda
 
 - Catálogo dinámico de productos.
