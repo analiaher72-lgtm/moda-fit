@@ -130,7 +130,9 @@ async function loadProductsFromSupabase() {
                     id: product.id,
                     name: product.name,
                     category: product.category,
-                    price: Number(product.price),
+                   price: Number.isFinite(Number(product.price))
+                   ? Number(product.price)
+                    : 0,
                     image: product.image_url || "img/producto-no-disponible.png",
                     description: product.description || "",
                     variants: variants.filter(
