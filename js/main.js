@@ -121,7 +121,10 @@ async function loadProductsFromSupabase() {
 
         if (data && data.length > 0) {
 
-            data.forEach(product => {
+    // Los productos reales reemplazan a los de demostración
+    products.length = 0;
+
+    data.forEach(product => {
 
                 products.push({
                     id: product.id,
