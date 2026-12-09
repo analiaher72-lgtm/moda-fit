@@ -727,35 +727,49 @@
         return Number(valor || 0).toLocaleString("es-AR");
     }
 
-    // VERIFICAR ADMINISTRADOR
-    async function verificarAdministrador() {
-        const { data: { session } } = await supabase.auth.getSession();
+    
 
-        if (!session) {
-            loginBox.style.display = "block";
-            dashboard.style.display = "none";
-            return;
-        }
+// VERIFICAR ADMINISTRADOR
+async function verificarAdministrador() {
+    const { data: { session }, error: sessionError } =
+        await supabase.auth.getSession();
 
-        const { data, error } = await supabase.rpc("is_admin");
-
-        if (error || data !== true) {
-            await supabase.auth.signOut();
-            loginBox.style.display = "block";
-            dashboard.style.display = "none";
-            mensaje.textContent = "Tu cuenta no tiene permisos de administrador.";
-            return;
-        }
-
-        loginBox.style.display = "none";
-        dashboard.style.display = "block";
-
-        await cargarVariantes();
-        await cargarStock();
-        await cargarMovimientosStock();
-        await cargarHistorialVentas();
+    if (sessionError) {
+        mensaje.textContent = "Error de sesión: " + sessionError.message;
+        return;
     }
 
+    if (!session) {
+        loginBox.style.display = "block";
+        dashboard.style.display = "none";
+        return;
+    }
+
+    const { data, error } = await supabase.rpc("is_admin");
+
+    console.log("Resultado de is_admin:", data);
+    console.log("Error de is_admin:", error);
+
+    if (error || data !== true) {
+        mensaje.textContent = error
+            ? "Error al verificar administrador: " + error.message
+            : "La cuenta inició sesión, pero no tiene permisos de administrador.";
+
+        await supabase.auth.signOut();
+
+        loginBox.style.display = "block";
+        dashboard.style.display = "none";
+        return;
+    }
+
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
+
+    await cargarVariantes();
+    await cargarStock();
+    await cargarMovimientosStock();
+    await cargarHistorialVentas();
+}
    // INICIAR SESIÓN
 loginForm.addEventListener("submit", async (event) => {
 
