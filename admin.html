@@ -1886,11 +1886,8 @@ document.getElementById("cancelarProducto")
     document.getElementById("actualizarReportes")
         .addEventListener("click", cargarReportes);
 
-    // INICIAR: SOLICITAR INGRESO NUEVO
-    await supabase.auth.signOut();
-
-    loginBox.style.display = "block";
-    dashboard.style.display = "none";
+    // INICIAR: VERIFICAR SESIÓN EXISTENTE
+await verificarAdministrador();
 
 </script>
 
